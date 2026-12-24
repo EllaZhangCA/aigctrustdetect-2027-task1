@@ -1,0 +1,14 @@
+{
+  "hashes": {
+    "v12_origin/encoder12.py": "9fadaa4e430c915782925bd98cc4eecd599d18e14515797a5c9802dd08288d63",
+    "v2_breakthrough/gpu_data.py": "fe90b6f5940308c1359eadbaf7dff3d11e908fad64b4afb95358f28a72249cb4",
+    "v40_long/one40.py": "6af88320692370853fffd01898ae6ee6e10aba3f2f4b629987b6fa0de1d9be67",
+    "v41_six/channels.py": "b7f6394ed1cc8b9d0384ea56774ac9c5eff56d93f752fa0a0c63b782f4fdd083",
+    "v41_six/device41.py": "8ed96ae6525ab5df2f3599362dbf8fc3c9e628b921732efaf3422786af3df1f5",
+    "v41_six/inference41.py": "978b6c7efc5d3e30a6abcb14a4c61a54cc24300f8a9a32c38a2c41ab84f8ad21",
+    "v41_six/network41.py": "c77eac4d52939b32a4ccd3dd424b88e42177289fbc0ad7505a50a2b78497eae0",
+    "v41_six/portable_local.py": "334e17e2e789686e8b89dc36dd2d4fc63fc710cc47f534e86474ff7ee3072138",
+    "v45_main/phase2_v41.py": "4a8cf40f2a043e542c4e6f278f10393200e5142077c408803e8ec7de62777076",
+    "v45_main/records.py": "3237ba2d63b82a4560bbcb3d81a26e94b547fba1e6ebcb62e875e6dc245b0b8e"
+  }
+}

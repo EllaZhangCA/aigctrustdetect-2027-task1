@@ -1,0 +1,50 @@
+{
+  "hashes": {
+    "v45_main/best4.pt": "0c8fbca7c5a023ff455975b4456e7f004ba78c37641407451da718c7434cf126",
+    "v37_train/models/qwen/config.json": "304b2545a258d35620f1d4bf46940c0471d9baa00715ff8e77f84c2fca5057c1",
+    "v37_train/models/qwen/model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c",
+    "v37_train/models/qwen/model-00001-of-00003.safetensors": "4c807e2503d68ae373d508689d00a41f4b33f33c2536da97ab81a20caddc1241",
+    "v37_train/models/qwen/model-00002-of-00003.safetensors": "f4707585548b2fc75a6b1d732e8465c62040a8699903c32850781beeb9b27826",
+    "v37_train/models/qwen/model-00003-of-00003.safetensors": "c7b1aa8fb672de2e00423c99876926022e50b18d4f0d140670788510a27f9965",
+    "v37_train/models/qwen/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "calibration": {
+    "mean": [
+      -6.741449604544297,
+      -7.655455610083833,
+      -5.838681835192588
+    ],
+    "scale": [
+      5.340082633381131,
+      5.601798870263076,
+      4.947476110675096
+    ],
+    "coef": [
+      [
+        3.1216169832784,
+        -1.5290700195599976,
+        -1.7824699274411036
+      ],
+      [
+        -1.5278768571354353,
+        2.572770467549781,
+        -1.111103736816502
+      ],
+      [
+        -1.5937401261429658,
+        -1.0437004479897831,
+        2.8935736642576035
+      ]
+    ],
+    "intercept": [
+      -0.0497861383228963,
+      -0.4059953723821987,
+      0.45578151070511874
+    ],
+    "classes": [
+      0,
+      1,
+      2
+    ]
+  }
+}

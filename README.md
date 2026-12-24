@@ -1,13 +1,14 @@
 # AIGCTrustDetect 2027 · Task 1
 
-We classify each document as human-written (0), generated (1), or human-written and then refined by a language model (2). Both systems use the document text alone. The output retains its original ID.
+We classify each document as human-written (0), generated (1), or human-written and then refined by a language model (2). Each system uses the document text alone. The output retains its original ID.
 
 | System | Decision rule | Technical report |
 | --- | --- | --- |
+| Guard14 | Let a 4B model challenge the 14B decision on human versus refined writing. Five of six reviewers must agree to change it. | [Guard14 PDF](reports/Guard14/technical_report.pdf) |
 | M1 | Average Qwen3-4B window scores in log space and calibrate the three classes. | [M1 PDF](reports/M1/technical_report.pdf) |
 | V41 | Combine seven classifiers, then review disputed decisions using a longer context and local edit evidence. | [V41 PDF](reports/V41/technical_report.pdf) |
 
-M1 is the primary run. V41 is a separate comparison. This repository contains the inference code for both, the M1 training recipe, and checksums for the original checkpoints. **Exact replay requires the trained weights.** The repository does not distribute those weights. To train a new M1 model, follow the steps below.
+Guard14 is the Phase 2 candidate. M1 and V41 are reference systems. **Exact replay requires the trained weights.** We provide their checksums, the fitted Guard14 review coefficients and the inference code. Large model checkpoints are excluded from this release.
 
 ## Environment
 
@@ -25,6 +26,18 @@ The tests use synthetic inputs and require no model files. The model loaders rea
 | --- | --- |
 | `train.json` | `621a4648674b1674b5258fe1ec459aa7543291ed0150d6cb12051bcfefa5aa9b` |
 | `testp2.json` | `755e97c91a1feaa4b8bd9215b3c35f1cef3f1e7ba2407e0b26e86c07250f1139` |
+
+## Guard14
+
+Install the extra dependencies for the auxiliary models and restore the files listed in [guard14.json](v45_main/guard14.json). See [model layout and training](GUARD14.md) for the role of each checkpoint. The runner checks SHA-256 digests before loading the models.
+
+```powershell
+python -m pip install -r requirements-v41.txt
+python -I -B tests/test_guard14.py
+python -I -B -X utf8 v45_main/guard14.py testp2.json output_guard14
+```
+
+The result is `output_guard14/prediction.json`. Use the [Guard14 report](reports/Guard14/technical_report.pdf) for this run. The short 14B reader and the continued 14B classifier have separate weights.
 
 ## M1
 
@@ -51,4 +64,4 @@ At inference, a 512-token window advances by 416 tokens. Each window contributes
 
 See [V41 setup](v41_six/RUN.md) for the artifact layout and command. V41 can run independently of M1. It returns a hard label for each document.
 
-Both runners expect a JSON array of objects with fields `id` and `text`. Each output record has only `id` and an integer `label`. Use an empty output directory. The accompanying `predictions_only.zip` is an intermediate file. The competition package also requires the matching technical report and repository URL.
+All runners expect a JSON array of objects with fields `id` and `text`. Each output record has only `id` and an integer `label`. Use an empty output directory. The accompanying `predictions_only.zip` is an intermediate file. The competition package also requires the matching technical report and repository URL.

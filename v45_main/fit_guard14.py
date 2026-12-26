@@ -39,9 +39,24 @@ def crossfit(scores, labels, groups):
 
 
 def fit(q14, q4, raw, lengths, scripts, labels, groups, proxy):
-    n = len(labels)
+    n = len(q14)
     require(q14.shape == q4.shape == (n, 3) and raw.shape == (n, 7, 3), "Score shape mismatch")
-    require(all(len(a) == n for a in [lengths, scripts, groups, proxy]), "Missing metadata")
+    require(all(np.isfinite(a).all() for a in (q14, q4, raw)), "Nonfinite classifier scores")
+    scripts = np.asarray(scripts)
+    for name, values in (
+        ("labels", labels), ("lengths", lengths), ("scripts", scripts),
+        ("groups", groups), ("proxy", proxy),
+    ):
+        require(np.shape(values) == (n,), f"Expected {name} with shape ({n},)")
+    for name, values in (("groups", groups), ("proxy", proxy)):
+        if values.dtype.kind in "US":
+            require((np.char.str_len(np.char.strip(values)) > 0).all(), f"Empty {name}")
+        else:
+            require(values.dtype.kind in "iuf" and np.isfinite(values).all(), f"Invalid {name}")
+    require(
+        lengths.dtype.kind in "iuf" and np.isfinite(lengths).all() and (lengths >= 0).all(),
+        "Invalid lengths",
+    )
     require(
         len(np.unique(proxy)) == 6 and set(labels) == {0, 1, 2},
         "Expected six proxies and three classes",

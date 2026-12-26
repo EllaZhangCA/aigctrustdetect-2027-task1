@@ -33,11 +33,21 @@ Install the extra dependencies for the auxiliary models and restore the files li
 
 ```powershell
 python -m pip install -r requirements-v41.txt
-python -I -B tests/test_guard14.py
+python -I -B -m unittest discover -s tests -v
 python -I -B -X utf8 v45_main/guard14.py testp2.json output_guard14
 ```
 
 The result is `output_guard14/prediction.json`. Use the [Guard14 report](reports/Guard14/technical_report.pdf) for this run. The short 14B reader and the continued 14B classifier have separate weights.
+
+### Data splits and validation
+
+We grouped related source texts before assigning triplets to [training (T), development (D) and calibration (C)](v45_main/partition.txt). No source component spans two of these splits or overlaps the reserved fold. We checked the training lists for the document classifiers, their predecessor checkpoints and the auxiliary heads against C. We found no shared source components. This check covers task-specific supervision only.
+
+**Checkpoint selection.** We selected each classifier by its own development macro-F1. The 4B model used all 600 development sources. For 14B, the [continuation mask](v45_main/continuation.txt) excluded 43 sources used in earlier training, leaving 557. Each of the four auxiliary feature heads had trained on 386 of the 600 sources, including 343 of those 557. Their scores played no part in checkpoint selection. D therefore cannot provide an independent evaluation of the full Guard14 system.
+
+**Calibration and review.** C contains 7,059 documents from 2,334 source components. Each reviewer leaves out one language proxy and every source linked to it. We keep each remaining source together across [five-fold calibration](GUARD14.md#fitting-the-review-policy). Earlier experiments evaluated models on 798 of the 2,334 components, so we report cross-fitted results on C as internal validation.
+
+The CPU tests use synthetic scores to check panel validation, source exclusion and voting thresholds. They also check that, for fixed scores, changing document IDs, order, batch size or neighboring documents leaves each decision unchanged.
 
 ## M1
 
